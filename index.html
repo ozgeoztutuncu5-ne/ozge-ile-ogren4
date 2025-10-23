@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="İlkokul çocuklarına çarpım tablosunu eğlenceli bir şekilde öğreten interaktif oyun">
+    <meta name="theme-color" content="#667eea">
+    <title>🎮 Özge ile Öğren - Çarpım Tablosu Oyunu</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main id="app" role="main" aria-label="Oyun alanı">
+        <!-- Başlangıç Ekranı -->
+        <section id="startScreen" class="screen active" aria-label="Oyun başlangıç ekranı">
+            <article class="game-card">
+                <header class="game-header">
+                    <h1>🎮 Özge ile Öğren</h1>
+                    <p class="subtitle">Çarpım tablosunu eğlenceli bir şekilde öğren!</p>
+                </header>
+
+                <section class="selection-section">
+                    <h2>Oyun Modunu Seç:</h2>
+                    <div class="button-group" role="group" aria-label="Oyun modu seçimi">
+                        <button class="mode-btn" data-mode="timed" aria-pressed="false">
+                            ⏱️ Süreli (60 saniye)
+                        </button>
+                        <button class="mode-btn" data-mode="practice" aria-pressed="false">
+                            📚 Pratik (Süresiz)
+                        </button>
+                    </div>
+                </section>
+
+                <section class="selection-section">
+                    <h2>Çarpım Tablolarını Seç:</h2>
+                    <div class="table-buttons" role="group" aria-label="Çarpım tablosu seçimi">
+                        <button class="table-btn" data-table="1" aria-pressed="false">1x</button>
+                        <button class="table-btn" data-table="2" aria-pressed="false">2x</button>
+                        <button class="table-btn" data-table="3" aria-pressed="false">3x</button>
+                        <button class="table-btn" data-table="4" aria-pressed="false">4x</button>
+                        <button class="table-btn" data-table="5" aria-pressed="false">5x</button>
+                        <button class="table-btn" data-table="6" aria-pressed="false">6x</button>
+                        <button class="table-btn" data-table="7" aria-pressed="false">7x</button>
+                        <button class="table-btn" data-table="8" aria-pressed="false">8x</button>
+                        <button class="table-btn" data-table="9" aria-pressed="false">9x</button>
+                        <button class="table-btn" data-table="10" aria-pressed="false">10x</button>
+                    </div>
+                </section>
+
+                <button id="startBtn" class="start-btn" disabled aria-label="Oyunu başlat">
+                    Oyunu Başlat
+                </button>
+            </article>
+        </section>
+
+        <!-- Oyun Ekranı -->
+        <section id="gameScreen" class="screen" aria-label="Oyun ekranı">
+            <article class="game-card">
+                <header class="game-header">
+                    <div class="score-info" role="status" aria-live="polite">
+                        <div class="score-item">
+                            <span class="score-label">Doğru</span>
+                            <span class="score-value correct-count" aria-label="Doğru cevap sayısı">0</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Yanlış</span>
+                            <span class="score-value incorrect-count" aria-label="Yanlış cevap sayısı">0</span>
+                        </div>
+                    </div>
+                    <div class="timer-container" id="timerContainer" role="timer" aria-live="assertive">
+                        <span class="timer" id="timer" aria-label="Kalan süre">60s</span>
+                    </div>
+                </header>
+
+                <section class="question-section">
+                    <div class="question-area" id="questionArea" role="status" aria-live="polite" aria-label="Sorulan çarpma işlemi">
+                        <span class="num1" id="num1">0</span>
+                        <span class="operator">×</span>
+                        <span class="num2" id="num2">0</span>
+                        <span class="equals">=</span>
+                        <span class="question-mark">?</span>
+                    </div>
+                </section>
+
+                <section class="answers-section">
+                    <div class="answers-grid" id="answersGrid" role="group" aria-label="Cevap seçenekleri">
+                        <!-- Dinamik olarak oluşturulacak -->
+                    </div>
+                </section>
+            </article>
+        </section>
+
+        <!-- Oyun Sonu Ekranı -->
+        <section id="gameOverScreen" class="screen" aria-label="Oyun sonu ekranı">
+            <article class="game-card">
+                <header class="game-header">
+                    <h2>🎉 Oyun Bitti!</h2>
+                </header>
+
+                <section class="results-section" role="status" aria-live="polite">
+                    <div class="results-container">
+                        <div class="result-item">
+                            <span class="result-label">Doğru Cevaplar:</span>
+                            <span class="result-value correct-final" style="color: #51cf66;">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Yanlış Cevaplar:</span>
+                            <span class="result-value incorrect-final" style="color: #ff6b6b;">0</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">Toplam Sorular:</span>
+                            <span class="result-value total-final">0</span>
+                        </div>
+                        <div class="accuracy" id="accuracy" aria-label="Başarı oranı">
+                            Başarı Oranı: %0
+                        </div>
+                    </div>
+                </section>
+
+                <button id="restartBtn" class="restart-btn" aria-label="Oyunu tekrar başlat">
+                    Tekrar Oyna
+                </button>
+            </article>
+        </section>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
+
